@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-navy-950: #061424;
+  --color-navy-900: #091b30;
+  --color-navy-800: #102942;
+  --color-navy-700: #193e60;
+  --color-ink: #14263b;
+  --color-muted: #56677b;
+  --color-line: #e0e6ed;
+  --color-paper: #f6f8fb;
+  --color-gold-300: #ecd3a6;
+  --color-gold-400: #e3c38c;
+  --color-gold-500: #d8b577;
+  --color-gold-600: #b28b49;
+  --color-gold-700: #a17a3c;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { background: var(--color-paper); color: var(--color-ink); }
+::selection { background: var(--color-gold-400); color: var(--color-navy-900); }
+
+.eyebrow {
+  @apply text-[13px] font-semibold uppercase tracking-[0.14em] text-gold-700;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+
+/* Range slider */
+input[type="range"] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: linear-gradient(to right, var(--color-gold-500) var(--pct, 50%), #d5dde7 var(--pct, 50%)); outline: none; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 5px solid var(--color-gold-600); box-shadow: 0 2px 8px rgba(16,41,66,.25); cursor: pointer; transition: transform .15s; }
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 5px solid var(--color-gold-600); cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
+.fade-up { opacity: 0; animation: fade-up .8s cubic-bezier(.2,.7,.2,1) forwards; }
+
+/* Hero background slow zoom */
+@keyframes kenburns { from { transform: scale(1.12) } to { transform: scale(1) } }
+.kenburns { animation: kenburns 9s ease-out forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up { opacity: 1; animation: none; }
+  .kenburns { animation: none; }
 }
